@@ -1,22 +1,44 @@
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . "/config.php";
 
-$conn = new mysqli(
-    $host,
-    $username,
-    $password,
-    $database,
-    $port
-);
+// Prevent PHP from exposing database connection warnings.
+mysqli_report(MYSQLI_REPORT_OFF);
 
-if ($conn->connect_error) {
-    die("Database connection failed.");
+try {
+    $conn = new mysqli(
+        $host,
+        $username,
+        $password,
+        $database,
+        $port
+    );
+
+    if ($conn->connect_errno) {
+        throw new RuntimeException($conn->connect_error);
+    }
+
+    if (!$conn->set_charset("utf8mb4")) {
+        throw new RuntimeException($conn->error);
+    }
+
+} catch (Throwable $e) {
+    error_log("Database connection error: " . $e->getMessage());
+
+    http_response_code(500);
+    exit("Database connection failed. Please try again later.");
 }
 
-$conn->set_charset("utf8mb4");
+/**
+ * Check whether a database table contains a column.
+ */
+function dbHasColumn(
+    mysqli $connection,
+    string $table,
+    string $column
+): bool {
 
-function dbHasColumn(mysqli $connection, string $table, string $column): bool
-{
     $table = preg_replace('/[^A-Za-z0-9_]/', '', $table);
     $column = preg_replace('/[^A-Za-z0-9_]/', '', $column);
 
@@ -24,14 +46,25 @@ function dbHasColumn(mysqli $connection, string $table, string $column): bool
         return false;
     }
 
-    $result = $connection->query("SHOW COLUMNS FROM `" . $table . "` LIKE '" . $column . "'");
-    if ($result === false) {
+    $stmt = $connection->prepare(
+        "SHOW COLUMNS FROM `$table` LIKE ?"
+    );
+
+    if (!$stmt) {
         return false;
     }
 
-    $hasColumn = $result->num_rows > 0;
-    $result->free();
+    $stmt->bind_param("s", $column);
 
-    return $hasColumn;
+    if (!$stmt->execute()) {
+        $stmt->close();
+        return false;
+    }
+
+    $result = $stmt->get_result();
+    $exists = $result && $result->num_rows > 0;
+
+    $stmt->close();
+
+    return $exists;
 }
-?>
