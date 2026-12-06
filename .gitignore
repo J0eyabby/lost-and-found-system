@@ -2,6 +2,7 @@
 /config.local.php
 .env
 .env.*
+!.env.example
 
 # Private backups and local testing utilities
 /db_backup.php
