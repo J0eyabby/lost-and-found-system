@@ -341,8 +341,8 @@ $result = $claimsQuery->get_result();
                         <td data-label="Claimant answer"><?= nl2br(htmlspecialchars($claim["owner_answer"] ?? "")) ?></td>
                         <?php $answerOverlap = (int) round(smartAssistantSimilarity((string) ($claim["owner_hint"] ?? ""), (string) ($claim["owner_answer"] ?? "")) * 100); ?>
                         <td data-label="Local review signal">
-                            <strong><?= $answerOverlap ?>% keyword overlap</strong>
-                            <br><small>Text-only support signal. It cannot verify ownership; review all evidence yourself.</small>
+                            <strong style="color: #5eead4 !important;"><?= $answerOverlap ?>% keyword overlap</strong>
+                            <br><small style="color: #e2e8f0 !important;">Text-only support signal. It cannot verify ownership; review all evidence yourself.</small>
                         </td>
 
                         <td data-label="Claim date">

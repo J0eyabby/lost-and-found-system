@@ -3426,9 +3426,12 @@ html[data-theme="dark"] tr:nth-child(even) {
         border: 1px solid var(--border);
         font-size: 0.88rem;
     }
-.claims-table tbody td[data-label="Local review signal"] strong,
+.claims-table tbody td[data-label="Local review signal"] strong {
+    color: #fff !important;
+}
+
 .claims-table tbody td[data-label="Local review signal"] small {
-    color: #ffffff !important;
+    color: #ccc !important;
 }
     .claims-table tbody td::before {
         content: attr(data-label);
