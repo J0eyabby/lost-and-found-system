@@ -12,7 +12,6 @@
 /install_daily_backup_task.ps1
 
 # Database exports and backup files
-*.sql
 *.sql.gz
 *.dump
 
