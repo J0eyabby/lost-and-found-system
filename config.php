@@ -18,12 +18,12 @@ $database = trim((string)(getenv("DB_DATABASE") ?: "lost_found"));
 $port = (int)(getenv("DB_PORT") ?: 3306);
 
 // Mail configuration
-$mail_host = trim((string)(getenv("MAIL_HOST") ?: "smtp.gmail.com"));
-$mail_port = (int)(getenv("MAIL_PORT") ?: 587);
-$mail_username = trim((string)(getenv("MAIL_USERNAME") ?: ""));
-$mail_password = (string)(getenv("MAIL_PASSWORD") ?: "");
+$mail_host = trim((string)(getenv("host") ?: "smtp.gmail.com"));
+$mail_port = (int)(getenv("port") ?: 587);
+$mail_username = trim((string)(getenv("username") ?: ""));
+$mail_password = (string)(getenv("password") ?: "");
 $mail_encryption = strtolower(
-    trim((string)(getenv("MAIL_ENCRYPTION") ?: "tls"))
+    trim((string)(getenv("encryption") ?: "tls"))
 );
 
 // Optional local configuration
